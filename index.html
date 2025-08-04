@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Página Personal</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #fff;
+            background: linear-gradient(-45deg, #1e3c72, #2a5298, #4a90e2, #007aff);
+            background-size: 400% 400%;
+            animation: gradient 10s ease infinite;
+            transition: background 0.5s ease, color 0.5s ease;
+            overflow-x: hidden;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        header {
+            text-align: center;
+            padding: 2rem;
+        }
+        header img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid white;
+            transition: transform 0.3s ease;
+        }
+        header img:hover {
+            transform: scale(1.1);
+        }
+        nav {
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 0.5rem;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1rem;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #ffd700;
+        }
+        section {
+            max-width: 900px;
+            margin: auto;
+            padding: 2rem;
+            background-color: rgba(0, 0, 0, 0.5);
+            margin-top: 1rem;
+            border-radius: 10px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, opacity 0.8s ease;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        h2 {
+            color: #ffd700;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background-color: rgba(0, 0, 0, 0.4);
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        a {
+            color: #ffd700;
+        }
+        /* Estilos para modo claro */
+        body.light-mode {
+            background: #f4f4f4;
+            color: #333;
+        }
+        body.light-mode nav {
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        body.light-mode section {
+            background-color: white;
+        }
+        body.light-mode nav a {
+            color: #333;
+        }
+        body.light-mode nav a:hover {
+            color: #007aff;
+        }
+        /* Botón */
+        #mode-toggle {
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            background: #ffd700;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        /* Clase visible para animaciones */
+        .visible {
+            opacity: 1 !important;
+            transform: translateY(0px) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="https://via.placeholder.com/150" alt="Foto de perfil">
+        <h1>Tu Nombre</h1>
+        <p id="typing-text"></p>
+        <button id="mode-toggle">Modo Claro/Oscuro</button>
+    </header>
+
+    <nav>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <section id="sobre-mi">
+        <h2>Sobre mí</h2>
+        <p>
+            Aquí puedes escribir una breve biografía sobre ti, tus intereses y lo que haces.  
+            Menciona tus pasiones, tu experiencia y lo que te motiva.
+        </p>
+    </section>
+
+    <section id="habilidades">
+        <h2>Habilidades</h2>
+        <ul>
+            <li>Habilidad 1</li>
+            <li>Habilidad 2</li>
+            <li>Habilidad 3</li>
+        </ul>
+    </section>
+
+    <section id="contacto">
+        <h2>Contacto</h2>
+        <p>Email: <a href="mailto:tuemail@example.com">tuemail@example.com</a></p>
+        <p>Redes Sociales: 
+            <a href="#">Instagram</a> | 
+            <a href="#">LinkedIn</a>
+        </p>
+    </section>
+
+    <footer>
+        <p>© 2025 Tu Nombre - Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        // Animación de escritura automática
+        const text = "Bienvenido a mi página personal ✨";
+        let index = 0;
+        function typeWriter() {
+            if (index < text.length) {
+                document.getElementById("typing-text").textContent += text.charAt(index);
+                index++;
+                setTimeout(typeWriter, 80);
+            }
+        }
+        typeWriter();
+
+        // Guardar y cargar modo claro/oscuro
+        const modeToggle = document.getElementById("mode-toggle");
+
+        if (localStorage.getItem("theme") === "light") {
+            document.body.classList.add("light-mode");
+        }
+
+        modeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("light-mode");
+            if (document.body.classList.contains("light-mode")) {
+                localStorage.setItem("theme", "light");
+            } else {
+                localStorage.setItem("theme", "dark");
+            }
+        });
+
+        // Animaciones al hacer scroll
+        const sections = document.querySelectorAll("section");
+
+        function revealSections() {
+            const windowHeight = window.innerHeight;
+            sections.forEach(sec => {
+                const secTop = sec.getBoundingClientRect().top;
+                if (secTop < windowHeight - 100) {
+                    sec.classList.add("visible");
+                }
+            });
+        }
+
+        window.addEventListener("scroll", revealSections);
+        revealSections();
+    </script>
+
+</body>
+</html>
